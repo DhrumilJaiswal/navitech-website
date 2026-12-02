@@ -55,6 +55,19 @@
     "canonicalEnabled": true
   },
 
+  "deployment": {
+    // Which profile the generator uses. Override per build without editing this file:
+    //   dotnet publish ... -p:GenerateSite=true -p:NavitechDeploy=custom-domain
+    //   dotnet run --project tools/NAVITECH.SiteBuilder -- --deploy custom-domain   (or --base-path /x/ --origin https://host)
+    "active": "github-project",
+    "profiles": {
+      // GitHub Pages project site: https://dhrumijaiswal.github.io/navitech-website/
+      "github-project": { "basePath": "/navitech-website/", "origin": "https://dhrumijaiswal.github.io" },
+      // Own domain at the web root (GitHub Pages with CNAME, or Hostinger). Empty origin = https://<domain.name>.
+      "custom-domain": { "basePath": "/", "origin": "" }
+    }
+  },
+
   "brand": {
     // Leave empty to use the built-in HTML/SVG wordmark.
     // To use the supplied logo, copy it to wwwroot/assets/brand/ and set e.g.

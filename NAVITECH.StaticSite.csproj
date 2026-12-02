@@ -31,9 +31,21 @@
   <!--
     Optional: regenerate the static HTML from src/ + site.config.jsonc as part of the build:
       dotnet build -c Release -p:GenerateSite=true
+    Deployment base path (see "deployment" in site.config.jsonc):
+      -p:NavitechDeploy=github-project   (/navitech-website/, the default in the config)
+      -p:NavitechDeploy=custom-domain    (/)
+      -p:NavitechBasePath=/some-path/    (explicit override)
   -->
-  <Target Name="GenerateStaticSite" BeforeTargets="Build" Condition="'$(GenerateSite)' == 'true'">
-    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/tools/NAVITECH.SiteBuilder/NAVITECH.SiteBuilder.csproj&quot; -c $(Configuration) -p:NavitechTargetFramework=$(NavitechTargetFramework)" />
+  <PropertyGroup>
+    <!-- Use the same dotnet host that runs this build (an x86 dotnet earlier on PATH may lack the SDK). -->
+    <NavitechDotnet Condition="'$(DOTNET_HOST_PATH)' != ''">&quot;$(DOTNET_HOST_PATH)&quot;</NavitechDotnet>
+    <NavitechDotnet Condition="'$(DOTNET_HOST_PATH)' == ''">dotnet</NavitechDotnet>
+    <NavitechSiteArgs Condition="'$(NavitechDeploy)' != ''">$(NavitechSiteArgs) --deploy $(NavitechDeploy)</NavitechSiteArgs>
+    <NavitechSiteArgs Condition="'$(NavitechBasePath)' != ''">$(NavitechSiteArgs) --base-path $(NavitechBasePath)</NavitechSiteArgs>
+  </PropertyGroup>
+  <!-- Runs before compilation so publish copies (and compresses) the freshly generated pages. -->
+  <Target Name="GenerateStaticSite" BeforeTargets="BeforeBuild" Condition="'$(GenerateSite)' == 'true'">
+    <Exec Command="$(NavitechDotnet) run --project &quot;$(MSBuildProjectDirectory)/tools/NAVITECH.SiteBuilder/NAVITECH.SiteBuilder.csproj&quot; -c $(Configuration) -p:NavitechTargetFramework=$(NavitechTargetFramework) -- $(NavitechSiteArgs)" />
   </Target>
 
 </Project>

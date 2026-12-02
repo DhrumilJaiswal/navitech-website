@@ -42,7 +42,18 @@ var detailItems = (cfg["internship"]?["details"]?.AsArray() ?? [])
 var tracks = cfg["internship"]?["tracks"]?.AsArray() ?? [];
 bool canonical = B(cfg, "domain.canonicalEnabled");
 string domain = S(cfg, "domain.name");
-string baseUrl = $"https://{domain}";
+
+// ---------- deployment: base path + public origin ----------
+// Every internal URL is written root-relative in src/ ("/about/", "/assets/...") and passed through Url() below,
+// so the same sources work at a web root ("/") or under a sub-path such as a GitHub Pages project ("/navitech-website/").
+string deploy = Arg("--deploy") ?? Env("NAVITECH_DEPLOY") ?? S(cfg, "deployment.active");
+var profile = Get(cfg, $"deployment.profiles.{deploy}");
+if (deploy.Length > 0 && profile is null) throw new InvalidOperationException($"Unknown deployment profile '{deploy}' in site.config.jsonc.");
+string basePath = NormalizeBase(Arg("--base-path") ?? Env("NAVITECH_BASE_PATH") ?? S(profile, "basePath"));
+string basePrefix = basePath.TrimEnd('/');                       // "" for the web root, "/navitech-website" for a sub-path
+string origin = (Arg("--origin") ?? S(profile, "origin")) is { Length: > 0 } o ? o.TrimEnd('/') : $"https://{domain}";
+string baseUrl = origin + basePrefix;                            // absolute site URL without trailing slash
+Console.WriteLine($"Deployment '{deploy}': base path {basePath}, site URL {baseUrl}/");
 
 var flags = new Dictionary<string, bool>
 {
@@ -124,13 +135,13 @@ foreach (var (page, body) in pages)
     page["robots"] = page["indexable"] == "true" ? "" : """<meta name="robots" content="noindex, follow">""";
     page["canonicalTag"] = canonical && page["indexable"] == "true" ? $"""<link rel="canonical" href="{baseUrl}{path}">""" : "";
     page["ogUrl"] = canonical ? $"""<meta property="og:url" content="{baseUrl}{path}">""" : "";
-    page["ogImage"] = (canonical ? baseUrl : "") + "/assets/images/og-navitech.jpg";
+    page["ogImage"] = canonical ? baseUrl + "/assets/images/og-navitech.jpg" : Url("/assets/images/og-navitech.jpg");
     page["jsonld"] = JsonLd();
     page["clientConfig"] = ClientConfig();
     page.TryAdd("bodyClass", "");
 
     string html = layout.Replace("{{content}}", body);
-    html = Render(html, page);
+    html = ApplyBasePath(Render(html, page));
 
     string outFile = path.EndsWith('/')
         ? Path.Combine(www, path.Trim('/').Replace('/', Path.DirectorySeparatorChar), "index.html")
@@ -152,6 +163,9 @@ using (var w = new StreamWriter(Path.Combine(www, "sitemap.xml"), false, new UTF
 File.WriteAllText(Path.Combine(www, "robots.txt"),
     "User-agent: *\nAllow: /\n" + (canonical ? $"\nSitemap: {baseUrl}/sitemap.xml\n" : ""), new UTF8Encoding(false));
 Console.WriteLine("  wrote wwwroot/sitemap.xml, wwwroot/robots.txt");
+// Lets the local preview host serve the site under the same base path (not part of the website).
+Directory.CreateDirectory(Path.Combine(root, "obj"));
+File.WriteAllText(Path.Combine(root, "obj", "navitech-basepath.txt"), basePath, new UTF8Encoding(false));
 
 // ---------- validate ----------
 Validate();
@@ -210,6 +224,33 @@ string Token(string key, Dictionary<string, string> page)
 }
 
 string Fail(string msg) { errors.Add(msg); return ""; }
+
+// ---------- central URL helper ----------
+// Prefixes the deployment base path onto a site-root-relative URL ("/about/" -> "/navitech-website/about/").
+// Left unchanged: absolute URLs (https:, mailto:, tel:, data:, ...), protocol-relative "//host", fragments "#x",
+// queries "?x", relative paths, and URLs that already carry the base path.
+string Url(string url)
+{
+    if (basePrefix.Length == 0 || url.Length == 0 || url[0] != '/' || url.StartsWith("//")) return url;
+    if (url == basePrefix || url.StartsWith(basePrefix + "/") || url.StartsWith(basePrefix + "?") || url.StartsWith(basePrefix + "#")) return url;
+    return basePrefix + url;
+}
+
+// Runs every URL-bearing attribute of a rendered page through Url(). Text, scripts' data and other attributes are untouched.
+string ApplyBasePath(string html)
+{
+    if (basePrefix.Length == 0) return html;
+    html = Regex.Replace(html, @"(\s(?:href|src|action|formaction|poster|xlink:href)="")([^""]*)("")",
+        m => m.Groups[1].Value + Url(m.Groups[2].Value) + m.Groups[3].Value, RegexOptions.IgnoreCase);
+    html = Regex.Replace(html, @"(\s(?:srcset|imagesrcset)="")([^""]*)("")",
+        m => m.Groups[1].Value + string.Join(", ", m.Groups[2].Value.Split(',').Select(c =>
+        {
+            var part = c.Trim();
+            int sp = part.IndexOf(' ');
+            return sp < 0 ? Url(part) : Url(part[..sp]) + part[sp..];
+        })) + m.Groups[3].Value, RegexOptions.IgnoreCase);
+    return html;
+}
 
 string Wa(string key)
 {
@@ -363,7 +404,12 @@ void Validate()
                 if (url.Length > 1 && !idSet.Contains(url[1..])) errors.Add($"{rel}: in-page link to missing id '{url}'");
                 continue;
             }
-            if (!url.StartsWith('/')) { errors.Add($"{rel}: use root-relative URLs ('{url}')"); continue; }
+            if (!url.StartsWith('/') || url.StartsWith("//")) { errors.Add($"{rel}: use root-relative URLs ('{url}')"); continue; }
+            if (basePrefix.Length > 0)
+            {
+                if (url != basePrefix && !url.StartsWith(basePrefix + "/")) { errors.Add($"{rel}: URL without base path {basePath} ('{url}')"); continue; }
+                url = url == basePrefix ? "/" : url[basePrefix.Length..];
+            }
             string frag = url.Contains('#') ? url[(url.IndexOf('#') + 1)..] : "";
             string clean = url.Split('#', '?')[0];
             string target = clean.EndsWith('/')
@@ -373,6 +419,11 @@ void Validate()
             if (clean.EndsWith("icons.svg") && frag.Length > 0 && !iconIds.Contains(frag)) errors.Add($"{rel}: missing icon '#{frag}'");
         }
     }
+
+    // CSS and JS are served as-is, so they must not contain site-root URLs that would skip the base path.
+    foreach (var f in Directory.GetFiles(Path.Combine(www, "assets"), "*.*", SearchOption.AllDirectories).Where(f => f.EndsWith(".css") || f.EndsWith(".js")))
+        foreach (Match m in Regex.Matches(File.ReadAllText(f), @"url\(\s*['""]?/(?!/)[^)]*\)|['""`]/(?:assets|about|services|contact|internships|recruitment)\b[^'""`]*"))
+            errors.Add($"{Path.GetRelativePath(www, f)}: site-root URL '{m.Value}' bypasses the base path");
 
     try { XDocument.Load(Path.Combine(www, "sitemap.xml")); } catch (Exception ex) { errors.Add("sitemap.xml is not valid XML: " + ex.Message); }
 }
@@ -397,6 +448,23 @@ static JsonNode? Get(JsonNode? node, string path)
 static string S(JsonNode? node, string path) => Get(node, path) is JsonValue v ? v.ToString() : "";
 static bool B(JsonNode? node, string path) => Get(node, path) is JsonValue v && v.TryGetValue<bool>(out var b) && b;
 static string H(string s) => WebUtility.HtmlEncode(s);
+
+string? Arg(string name)
+{
+    int i = Array.IndexOf(args, name);
+    return i >= 0 && i + 1 < args.Length && args[i + 1].Length > 0 ? args[i + 1] : null;
+}
+
+static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
+
+// "", "/", "navitech-website", "/navitech-website" and "/navitech-website/" -> "/" or "/navitech-website/".
+static string NormalizeBase(string p)
+{
+    p = p.Trim().Trim('/');
+    if (p.Length == 0) return "/";
+    if (!Regex.IsMatch(p, @"^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$")) throw new InvalidOperationException($"Invalid base path '{p}'.");
+    return "/" + p + "/";
+}
 
 static string Hash(params string[] files)
 {

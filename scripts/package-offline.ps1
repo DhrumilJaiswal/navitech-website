@@ -20,6 +20,9 @@ $zip  = Join-Path $dist 'navitech-offline.zip'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 if (-not (Test-Path (Join-Path $src 'index.html'))) { throw 'wwwroot/index.html not found. Run the site generator first.' }
+if ([IO.File]::ReadAllText((Join-Path $src 'index.html')) -notmatch 'href="/assets/css/site\.css') {
+  throw 'wwwroot was generated with a sub-path base (GitHub project site). Regenerate for the web root first: dotnet run --project tools/NAVITECH.SiteBuilder -- --deploy custom-domain'
+}
 
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force $out | Out-Null

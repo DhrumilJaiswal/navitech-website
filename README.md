@@ -10,6 +10,22 @@ A premium dark-enterprise corporate website for **NAVITECH TECHNOLOGIES** (Sole 
 
 ---
 
+## Quick publish (3 steps)
+
+The live website is 100% static: HTML, CSS, one JavaScript file and images. It has no server code, database or
+external scripts, and the enquiry form opens WhatsApp. .NET is only needed on your PC to build it.
+
+1. **Build:** double-click `PUBLISH.cmd`. It generates and validates every page, publishes, packages and checks that
+   the package is fully static. The result is in `dist\github-pages\`.
+2. **Upload:** in https://github.com/DhrumiJaiswal/navitech-website, delete the old files. Then use **Add file → Upload files**
+   to upload the **contents** of `dist\github-pages\`, including `.nojekyll`, and commit.
+   You can skip this step with `PUBLISH.cmd -Push`, which commits and pushes for you using your own git login.
+3. **Check:** after about a minute, open https://dhrumijaiswal.github.io/navitech-website/ and press Ctrl+F5.
+
+Other targets: `PUBLISH.cmd -Target domain` builds for GitHub Pages on navitechtechnologies.in and adds `CNAME`.
+`PUBLISH.cmd -Target hostinger` builds `dist\public_html\` for Hostinger. GitHub Pages only needs **Settings → Pages →
+Deploy from a branch → main / (root)** to be set once. Details are in sections 4 and 4b.
+
 ## 1. Prerequisites
 
 | Tool | Version |
@@ -149,30 +165,48 @@ An **HTTPS redirect** and **HSTS** are included but commented out. Enable them o
 
 ## 4b. Free hosting on GitHub Pages (alternative to Hostinger)
 
-The site is fully static, so GitHub Pages can host it for free on `navitechtechnologies.in` with free HTTPS.
+The site is fully static, so GitHub Pages hosts it for free. Every internal URL goes through one base path, set in
+`site.config.jsonc` → `deployment`:
 
-1. Regenerate, then package:
+| Profile | Base path | Live URL |
+|---|---|---|
+| `github-project` (default) | `/navitech-website/` | `https://dhrumijaiswal.github.io/navitech-website/` |
+| `custom-domain` | `/` | `https://navitechtechnologies.in/` |
+
+Pages, sitemap, canonical/og links and JSON-LD are all generated for the active profile; the generator fails the build if
+any internal link misses the base path. Choose a profile per build with `-p:NavitechDeploy=custom-domain`
+(or `-p:NavitechBasePath=/x/`), or `-- --deploy custom-domain` when running the generator directly.
+
+### Project site (https://dhrumijaiswal.github.io/navitech-website/)
+
+1. Build and package (use the x64 dotnet if the `dotnet` on PATH has no .NET 10 SDK):
    ```
-   dotnet run --project tools/NAVITECH.SiteBuilder
+   & "C:/Program Files/dotnet/dotnet.exe" publish ./NAVITECH.StaticSite.csproj -c Release -o ./publish -p:NavitechTargetFramework=net10.0 -p:GenerateSite=true
    powershell -ExecutionPolicy Bypass -File scripts/package-github-pages.ps1
    ```
-   This creates `dist/github-pages/` (plus `dist/navitech-github-pages.zip`). It leaves out `.htaccess`, and adds `CNAME` (the custom domain) and `.nojekyll`.
-2. On github.com, create a **public** repository (for example `navitech-website`).
-3. Upload the **contents** of `dist/github-pages/` to the repository root (Add file > Upload files, drag everything in, commit). Hidden files `CNAME` and `.nojekyll` must be included; if your file picker hides them, create them in GitHub with Add file > Create new file.
-4. Repository **Settings > Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`. Save.
-5. In the same page, **Custom domain** shows `navitechtechnologies.in` (from `CNAME`).
-6. At your domain registrar's DNS settings:
-   * four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   * one `CNAME` record for `www` pointing to `<your-github-username>.github.io`
-   * remove any old `A`/`AAAA` records for `@` that point elsewhere (e.g. parked pages).
-7. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** in Settings > Pages.
+   The static site is in `publish/wwwroot/`; the packager copies it to `dist/github-pages/` without the `.br`/`.gz`
+   copies, `web.config` and `.htaccess`, adds `.nojekyll`, and writes **no** `CNAME` (a CNAME would redirect to the custom domain).
+2. In the repository, delete the old files, then upload the **contents** of `dist/github-pages/` to the repository root
+   (`index.html` must be at the root, not inside a folder). Include the hidden `.nojekyll` file.
+3. **Settings > Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`. Leave **Custom domain** empty.
+4. Preview locally exactly as it will be served: `dotnet run` and open `http://localhost:5080/navitech-website/`.
 
-To update the live site later: regenerate, run the packager again and upload the changed files.
+### Own domain (https://navitechtechnologies.in/)
+
+1. Build with `-p:NavitechDeploy=custom-domain`, then run the same packager. It now writes `CNAME` = `navitechtechnologies.in`.
+2. Upload as above; in Settings > Pages, **Custom domain** shows `navitechtechnologies.in`.
+3. At your domain registrar's DNS settings:
+   * four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   * one `CNAME` record for `www` pointing to `dhrumijaiswal.github.io`
+   * remove any old `A`/`AAAA` records for `@` that point elsewhere (e.g. parked pages).
+4. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** in Settings > Pages.
+
+The Hostinger and offline packagers need the `/` build and stop with a message if `wwwroot` was generated for a sub-path.
 
 Notes:
 * GitHub Pages cannot send custom HTTP headers, so the security policy is also set with a `<meta http-equiv="Content-Security-Policy">` tag in every page (from `src/templates/layout.html`). The offline package strips that tag.
-* `404.html` at the root is used automatically for unknown URLs.
-* `domain.canonicalEnabled` is `true`, so canonical links, `og:url`, the share image and the sitemap point to `https://navitechtechnologies.in`.
+* `404.html` is used automatically for unknown URLs (under `/navitech-website/` for the project site).
+* `robots.txt` is only read by search engines at a domain root, so it has no effect on the project site.
 
 ## 5. Domain, DNS and SSL
 
