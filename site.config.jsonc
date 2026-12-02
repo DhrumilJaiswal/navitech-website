@@ -1,0 +1,107 @@
+// ============================================================================
+// NAVITECH TECHNOLOGIES - central editable business configuration.
+// This file lives at the project root and is NOT uploaded to the live site.
+// After editing, regenerate the HTML:
+//     dotnet run --project tools/NAVITECH.SiteBuilder
+// Comments (//) are allowed in this file.
+// ============================================================================
+{
+  "business": {
+    "name": "NAVITECH TECHNOLOGIES",
+    "shortName": "NAVITECH",
+    "tagline": "Technology. Innovation. Growth.",
+    "constitution": "Sole Proprietorship",
+    "proprietor": "Anita Rajeshkumar Jaiswal",
+    "activity": "Services",
+    "gstin": "24AZVPJ3498H1ZQ",
+    "udyam": "UDYAM-GJ-06-0082017",
+    // Public location only. Do NOT add the residential street address unless the proprietor approves it.
+    "locationCity": "Gandhinagar",
+    "locationRegion": "Gujarat",
+    "locationCountry": "India",
+    "locationDisplay": "Gandhinagar, Gujarat, India"
+  },
+
+  "whatsapp": {
+    // Digits only, with country code, no "+" or spaces. Used for every wa.me link.
+    "number": "919624482618",
+    "display": "+91 96244 82618",
+    "tel": "+919624482618",
+    // Prefilled click-to-chat messages (URL-encoded automatically by the generator).
+    "messages": {
+      "general": "Hello NAVITECH TECHNOLOGIES, I would like to make a general enquiry.",
+      "software": "Hello NAVITECH TECHNOLOGIES, I would like to discuss a software / ERP project requirement.",
+      "web": "Hello NAVITECH TECHNOLOGIES, I would like to discuss a website / web application requirement.",
+      "mobile": "Hello NAVITECH TECHNOLOGIES, I would like to discuss a mobile application requirement.",
+      "consulting": "Hello NAVITECH TECHNOLOGIES, I would like to discuss IT consulting / maintenance support.",
+      "saas": "Hello NAVITECH TECHNOLOGIES, I would like to discuss a SaaS / cloud solution requirement.",
+      "government": "Hello NAVITECH TECHNOLOGIES, I would like to enquire about a government IT solution requirement.",
+      "internship": "Hello NAVITECH TECHNOLOGIES, I would like to know more about the Internship & Project Training programme.",
+      "recruitment": "Hello NAVITECH TECHNOLOGIES, I would like to discuss recruitment / internship collaboration."
+    }
+  },
+
+  "email": {
+    // Keep hidden until a NAVITECH-domain mailbox (e.g. info@navitechtechnologies.in) is created and tested.
+    // Do NOT use info@careernest.online - it belongs to a different identity.
+    "show": false,
+    "address": ""
+  },
+
+  "domain": {
+    "name": "navitechtechnologies.in",
+    // Set to true ONLY after the domain purchase is confirmed and DNS points to Hostinger.
+    // Enables <link rel="canonical">, og:url, absolute og:image and the Sitemap line in robots.txt.
+    "canonicalEnabled": true
+  },
+
+  "brand": {
+    // Leave empty to use the built-in HTML/SVG wordmark.
+    // To use the supplied logo, copy it to wwwroot/assets/brand/ and set e.g.
+    //   "logoImage": "/assets/brand/navitech-logo-dark-background.png", "logoWidth": 180, "logoHeight": 48
+    "logoImage": "",
+    "logoWidth": 180,
+    "logoHeight": 48
+  },
+
+  "internship": {
+    // ------------------------------------------------------------------------
+    // INTERNAL REFERENCE ONLY (never published):
+    //   Values seen in earlier CareerNest emails (not confirmed for NAVITECH):
+    //   referenceFeeINR=4500, referenceCommencementDate=2026-12-03,
+    //   showFee=false, showCohortDate=false
+    // Only fill feeINR / cohortDate and switch the flags on after the proprietor
+    // confirms they apply to NAVITECH's own programme.
+    // ------------------------------------------------------------------------
+    "showFee": false,
+    "feeINR": "",
+    "feeNote": "",
+    "showCohortDate": false,
+    // yyyy-MM-dd. Automatically hidden once the date has passed (at build time and in the browser).
+    "cohortDate": "",
+
+    // Programme facts. Any item with an empty "value" is hidden.
+    "details": [
+      { "label": "Duration", "value": "" },
+      { "label": "Mode", "value": "" },
+      { "label": "Weekly hours", "value": "" },
+      { "label": "Mentor / guide", "value": "" },
+      { "label": "Project work", "value": "" },
+      { "label": "Evaluation", "value": "" },
+      { "label": "Eligibility", "value": "" },
+      { "label": "Refund & cancellation", "value": "" }
+    ],
+
+    // Confirmed learning tracks only. The "Areas of Interest" section is hidden while this list is empty.
+    // Example: { "title": "Web Development", "description": "HTML, CSS, JavaScript and a guided web project." }
+    "tracks": [
+      { "title": "Web Development", "description": "HTML, CSS, JavaScript and a guided web project." },
+      { "title": ".NET / Software & ERP", "description": "C#, ASP.NET Core, SQL and a guided business-software project." },
+      { "title": "Mobile App Development", "description": "Mobile app fundamentals and a guided app project." }
+    ]
+  },
+
+  "legal": {
+    "lastUpdated": "1 December 2026"
+  }
+}

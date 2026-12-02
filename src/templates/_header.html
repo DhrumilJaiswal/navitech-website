@@ -1,0 +1,65 @@
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NAVITECH TECHNOLOGIES - home">
+      <!--if:logoImage--><img class="brand-img" src="{{brand.logoImage}}" alt="" width="{{brand.logoWidth}}" height="{{brand.logoHeight}}"><!--/if:logoImage-->
+      <!--if:no-logoImage-->{{> brandmark}}<!--/if:no-logoImage-->
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-list" role="list">
+        <li><a class="nav-link" href="/" {{nav:home}}>Home</a></li>
+        <li><a class="nav-link" href="/about/" {{nav:about}}>About</a></li>
+        <li class="has-menu" data-menu>
+          <button class="nav-link menu-btn {{navclass:services}}" type="button" aria-expanded="false" aria-controls="services-menu">
+            Services
+            <svg class="icon chevron" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-chevron"></use></svg>
+          </button>
+          <div class="mega" id="services-menu">
+            <ul class="mega-grid" role="list">
+              {{menu:services}}
+            </ul>
+            <a class="mega-all" href="/services/" {{nav:services-overview}}>View all services <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-arrow"></use></svg></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/internships/" {{nav:internship}}>Internship</a></li>
+        <li><a class="nav-link" href="/contact/" {{nav:contact}}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="/contact/">Let's Talk</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-drawer" data-drawer-open>
+        <span class="sr-only">Open menu</span>
+        <span class="burger-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-drawer>
+  <div class="drawer-panel">
+    <div class="drawer-top">
+      <a class="brand" href="/" aria-label="NAVITECH TECHNOLOGIES - home">{{> brandmark}}</a>
+      <button class="drawer-close" type="button" data-drawer-close>
+        <span class="sr-only">Close menu</span>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul class="drawer-list" role="list">
+        <li><a href="/" {{nav:home}}>Home</a></li>
+        <li><a href="/about/" {{nav:about}}>About</a></li>
+        <li><a href="/services/" {{nav:services-overview}}>All Services</a>
+          <ul class="drawer-sub" role="list">{{menu:drawer}}</ul>
+        </li>
+        <li><a href="/internships/" {{nav:internship}}>Internship &amp; Project Training</a></li>
+        <li><a href="/recruitment/" {{nav:recruitment}}>Recruitment Assistance</a></li>
+        <li><a href="/contact/" {{nav:contact}}>Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-wa btn-block" href="{{wa:general}}" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-whatsapp"></use></svg>
+      Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </div>
+</div>

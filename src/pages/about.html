@@ -1,0 +1,111 @@
+<!--page
+{ "title": "About Us", "description": "About NAVITECH TECHNOLOGIES, a newly established IT services sole proprietorship in Gandhinagar, Gujarat: vision, mission, core values and registration details.", "nav": "about", "path": "/about/" }
+-->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-bg" aria-hidden="true"><div class="glow glow-a"></div><div class="hero-grid"></div></div>
+  <div class="container page-hero-inner">
+    {{page.breadcrumb}}
+    <p class="eyebrow">About us</p>
+    <h1 id="page-title">Technology with <span class="grad-text">clarity and integrity</span></h1>
+    <p class="page-lead">{{business.name}} is a newly established IT services proprietorship based in Gandhinagar, Gujarat, focused on software, ERP, website, application, cloud and IT consulting services.</p>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="who-title">
+  <div class="container split split-center">
+    <div class="reveal">
+      <p class="eyebrow">Who we are</p>
+      <h2 id="who-title">A new IT services business, built on a clear purpose</h2>
+      <p class="lead-muted">We set up {{business.name}} to help businesses and organisations use technology in a practical, well-planned way. Our focus is on understanding requirements properly, recommending what genuinely fits, and building solutions that are reliable, accessible and easy to maintain.</p>
+      <p class="lead-muted">As a newly established business, we have not yet begun commercial operations, so you will not find client logos, testimonials or project counts here. We will share real work only once it exists. What we can offer today is a transparent process and a commitment to doing the job properly.</p>
+    </div>
+    <div class="brand-panel reveal">
+      <img src="/assets/brand/navitech-logo-mark.png" alt="NAVITECH TECHNOLOGIES logo mark" width="192" height="192" loading="lazy">
+    </div>
+  </div>
+  <div class="container">
+    <figure class="banner-figure reveal">
+      <div class="banner-frame">
+        <picture>
+          <source srcset="/assets/brand/navitech-banner.webp" type="image/webp">
+          <img src="/assets/brand/navitech-banner.jpg" width="1600" height="800" loading="lazy" decoding="async"
+            alt="NAVITECH TECHNOLOGIES banner with the logo, the tagline Technology. Innovation. Growth., and six service areas: Software and ERP Development; Website and Mobile Applications; SaaS and Cloud Products; Government IT Projects and Tenders; Internship and Recruitment Services; IT Consulting and Maintenance.">
+        </picture>
+      </div>
+      <figcaption>Our focus areas at a glance.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="vm-title">
+  <div class="container">
+    <h2 class="sr-only" id="vm-title">Vision and mission</h2>
+    <div class="vm-grid">
+      <article class="vm-card reveal">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-eye"></use></svg>
+        <p class="eyebrow">Our vision</p>
+        <h3>To become a trusted technology partner for growing businesses and organisations</h3>
+        <p>We want to be known for thoughtful, dependable digital solutions that create lasting value, delivered with honesty and care.</p>
+      </article>
+      <article class="vm-card reveal">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-target"></use></svg>
+        <p class="eyebrow">Our mission</p>
+        <h3>To deliver practical, secure and scalable technology that solves real problems</h3>
+        <p>We aim to understand each requirement deeply, communicate clearly, build with quality, and support solutions long after launch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="values-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Core values</p>
+      <h2 id="values-title">What guides our work</h2>
+    </div>
+    <ul class="value-grid value-grid-3" role="list">
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-spark"></use></svg><h3>Innovation</h3><p>Exploring better ways to solve problems, using modern tools where they add real value.</p></li>
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-shield"></use></svg><h3>Integrity</h3><p>Honest communication about what we can do, what it will take and what it will cost.</p></li>
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-check-circle"></use></svg><h3>Quality</h3><p>Careful design, clean code, thorough testing and attention to accessibility and security.</p></li>
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-eye"></use></svg><h3>Transparency</h3><p>Clear scope, written terms and visible progress throughout every engagement.</p></li>
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-people"></use></svg><h3>Customer focus</h3><p>Solutions shaped around your users, your process and your goals, not ours.</p></li>
+      <li class="value-card reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-refresh"></use></svg><h3>Continuous improvement</h3><p>Learning from every step and refining both our methods and our solutions.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="details-title">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Business details</p>
+      <h2 id="details-title">Proprietorship information</h2>
+      <p class="lead-muted">{{business.name}} is a {{business.constitution}} owned by {{business.proprietor}}. The registration identifiers below can be verified on the official GST and Udyam portals.</p>
+    </div>
+    <dl class="dl-card reveal">
+      <div class="dl-row"><dt>Business name</dt><dd>{{business.name}}</dd></div>
+      <div class="dl-row"><dt>Constitution</dt><dd>{{business.constitution}}</dd></div>
+      <div class="dl-row"><dt>Proprietor</dt><dd>{{business.proprietor}}</dd></div>
+      <div class="dl-row"><dt>Business activity</dt><dd>{{business.activity}}</dd></div>
+      <div class="dl-row"><dt>Location</dt><dd>{{business.locationDisplay}}</dd></div>
+      <div class="dl-row"><dt>GSTIN</dt><dd class="mono">{{business.gstin}}</dd></div>
+      <div class="dl-row"><dt>Udyam / MSME Registration No.</dt><dd class="mono">{{business.udyam}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section-cta" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <h2 id="cta-title">Let's start with a conversation</h2>
+      <p>Tell us about your organisation and what you would like to achieve. WhatsApp opens with a prefilled message to {{whatsapp.display}}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="{{wa:general}}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/images/icons.svg#i-whatsapp"></use></svg>
+          Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="btn btn-ghost" href="/services/">Explore our services</a>
+      </div>
+    </div>
+  </div>
+</section>
