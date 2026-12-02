@@ -13,7 +13,8 @@ moves between pages without a full reload.
 | | |
 |---|---|
 | Production domain | **https://navitechteachnologies.in/** (exact purchased spelling, "teach") |
-| Previous versions (rollback) | The .NET generator and the plain HTML copy were removed from this repository on 2 December 2026. They are archived in `D:\Personal\Self\Navitech\navitech-dotnet-backup-2026-12-02.zip` and in this repository's git history. The plain HTML version is still what https://github.com/DhrumilJaiswal/navitech-website serves |
+| Previous versions (rollback) | The .NET generator and the plain HTML copy were removed from this repository on 2 December 2026. They are archived in `D:\Personal\Self\Navitech\navitech-dotnet-backup-2026-12-02.zip` and in this repository's git history. |
+| Live site and public source | https://github.com/DhrumilJaiswal/navitech-website holds this source code; GitHub Actions builds it and publishes it to GitHub Pages (see section 6) |
 | Migration and QA report | [docs/MIGRATION-REPORT.md](docs/MIGRATION-REPORT.md) |
 
 ## 1. Requirements
@@ -119,6 +120,39 @@ Then run `npm run build` and `npm test`.
 
 ## 6. Deploy to GitHub Pages
 
+### Automatic deployment with GitHub Actions (current setup)
+
+The public repository https://github.com/DhrumilJaiswal/navitech-website holds **this React source code**, not the
+built HTML. On every push to `main`, the workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+
+1. installs the packages (`npm ci`) on Node 22;
+2. builds and pre-renders every page (`npm run build`);
+3. runs the QA checks, and stops the deploy if any check fails;
+4. publishes `dist/` to GitHub Pages.
+
+The base path is detected automatically:
+
+* without a custom domain, the site is built for `https://dhrumiljaiswal.github.io/navitech-website/`;
+* once `navitechteachnologies.in` is set as the custom domain in **Settings → Pages**, the next run builds for `/`.
+
+One-time setup: in the repository, open **Settings → Pages → Build and deployment** and set **Source** to
+**GitHub Actions**. To redeploy without a code change, open **Actions → Deploy website → Run workflow**.
+
+To connect the domain:
+
+1. In Hostinger DNS, the domain owner points the domain to GitHub Pages:
+   * remove the Hostinger parking `A` record for `@` (`2.57.91.91`);
+   * add `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
+   * set `CNAME` for `www` → `dhrumiljaiswal.github.io`.
+
+   **Leave the MX, SPF, DKIM, DMARC and autodiscover records unchanged**, so the Hostinger mailbox
+   `navitechinfo@navitechteachnologies.in` keeps working.
+2. In **Settings → Pages → Custom domain**, enter `navitechteachnologies.in` and save.
+3. Run the workflow again (**Actions → Deploy website → Run workflow**) so the pages are rebuilt for `/`.
+4. When GitHub shows the certificate is ready, tick **Enforce HTTPS**.
+
+### Manual deployment (without GitHub Actions)
+
 ```powershell
 npm run build
 npm run package
@@ -132,15 +166,14 @@ This creates:
 The package includes `CNAME` (`navitechteachnologies.in`) and `.nojekyll`. It refuses to package a build that fails
 the QA checks.
 
-> **Read before publishing.** Today the domain's DNS points to **Hostinger** (A record `2.57.91.91`, mail on
-> `mx1/mx2.hostinger.com`). The GitHub repository currently serves the plain HTML version at
-> https://dhrumiljaiswal.github.io/navitech-website/.
+> **Only for a repository that publishes from a branch** (Settings → Pages → Source: *Deploy from a branch*), or for
+> another static host. The navitech-website repository uses GitHub Actions instead (see above).
 >
 > Publishing this package switches GitHub Pages to the custom domain. Do it only when you have decided to serve the
 > domain from GitHub. Until DNS points to GitHub, the old github.io address will redirect to the domain, which will
 > still show Hostinger's content.
 
-### Option A: test first on the existing project address (no domain change)
+### Manual option A: test first on the existing project address (no domain change)
 
 ```powershell
 npm run build:project-site
@@ -160,7 +193,7 @@ node scripts/serve.mjs dist-project-site 4174 /navitech-website/
 To publish it, replace the files in the repository root with the contents of `dist-project-site/` and push. Keep
 `.nojekyll`.
 
-### Option B: go live on navitechteachnologies.in from GitHub Pages
+### Manual option B: go live on navitechteachnologies.in from GitHub Pages
 
 1. Replace the repository's files with the contents of `deploy/github-pages/`, including `CNAME` and `.nojekyll`.
    Then commit and push to `main`.
@@ -175,7 +208,7 @@ To publish it, replace the files in the repository root with the contents of `di
    `navitechinfo@navitechteachnologies.in` keeps working.
 4. When GitHub shows the certificate is ready, tick **Enforce HTTPS**.
 
-### Option C: Hostinger hosting instead of GitHub
+### Manual option C: Hostinger hosting instead of GitHub
 
 Upload the contents of `deploy/github-pages/` (without `CNAME`) to `public_html`. No DNS change is needed, because
 the domain already points to Hostinger. For the security headers, add the `.htaccess` from the original project
