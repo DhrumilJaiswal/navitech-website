@@ -1,7 +1,11 @@
+node_modules/
+dist/
+dist-ssr/
+dist-project-site/
+deploy/
+*.log
+
+# Visual Studio leftovers from the old .NET project
+.vs/
 bin/
 obj/
-dist/
-tools/**/bin/
-tools/**/obj/
-.vs/
-*.user

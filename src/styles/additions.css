@@ -1,0 +1,27 @@
+/* NAVITECH TECHNOLOGIES - additions for the React version.
+   site.css is the original design system, copied unchanged. Only new elements are styled here. */
+
+/* Postal address (footer, contact page, about page): not italic, same rhythm as the surrounding text. */
+address {
+  font-style: normal;
+}
+.footer-contact address {
+  display: inline;
+  line-height: 1.55;
+}
+.footer-contact li:has(address) {
+  align-items: flex-start;
+}
+.footer-contact li:has(address) .icon {
+  margin-top: 0.2em;
+}
+.info-card address.info-value {
+  line-height: 1.5;
+}
+
+/* Long email address must wrap on narrow screens instead of widening the page. */
+.footer-contact a[href^='mailto:'],
+.info-card a[href^='mailto:'],
+.dl-card a[href^='mailto:'] {
+  overflow-wrap: anywhere;
+}

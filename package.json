@@ -1,0 +1,35 @@
+{
+  "name": "navitech-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NAVITECH TECHNOLOGIES website: React + TypeScript + Vite, pre-rendered to static HTML for GitHub Pages.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
+    "build": "npm run typecheck && npm run build:client && npm run build:server && npm run prerender",
+    "build:project-site": "node scripts/build-variant.mjs /navitech-website/",
+    "preview": "node scripts/serve.mjs dist 4173",
+    "test": "node scripts/qa.mjs dist",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
+  }
+}

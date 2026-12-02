@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dhrumijaiswal.github.io/navitech-website/sitemap.xml
