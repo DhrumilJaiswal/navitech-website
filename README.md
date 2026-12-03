@@ -61,7 +61,7 @@ npm test
 * every internal link, image and icon resolves;
 * WhatsApp, `tel:` and `mailto:` links are correct;
 * the business facts are present;
-* none of these is left in the output: the old `/navitech-website/` prefix, the misspelt domain, "Gandhinagar", inline
+* none of these is left in the output: the old `/navitech-website/` prefix, the misspelt domain, the old Bharuch street address, inline
   scripts or inline styles.
 
 ```powershell

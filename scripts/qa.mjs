@@ -70,7 +70,7 @@ for (const p of pages) {
     try {
       const o = JSON.parse(ld);
       if (o['@type'] === 'ProfessionalService') {
-        if (o.taxID !== '24AZVPJ3498H1ZQ' || o.address?.postalCode !== '392011' || o.email !== 'navitechinfo@navitechteachnologies.in')
+        if (o.taxID !== '24AZVPJ3498H1ZQ' || o.address?.addressLocality !== 'Gandhinagar' || 'postalCode' in (o.address || {}) || 'streetAddress' in (o.address || {}) || o.email !== 'navitechinfo@navitechteachnologies.in')
           fail(`${p}: JSON-LD business facts wrong`);
       }
     } catch (e) {
@@ -84,12 +84,12 @@ for (const p of pages) {
   // Forbidden leftovers.
   if (base === '/' && html.includes('/navitech-website/')) fail(`${p}: contains the old /navitech-website/ prefix`);
   if (html.includes('navitechtechnologies.in')) fail(`${p}: contains the misspelt domain navitechtechnologies.in`);
-  if (/Gandhinagar/i.test(html)) fail(`${p}: still mentions Gandhinagar`);
+  if (/Bharuch|392011|Meghdoot|Zadeshwar|C-140/i.test(html)) fail(`${p}: still shows the old Bharuch address`);
   if (/careernest/i.test(html)) fail(`${p}: mentions careernest`);
   if (/4500|4,500/.test(html)) fail(`${p}: shows the unconfirmed fee`);
 
   // Every footer carries the business facts.
-  for (const fact of ['24AZVPJ3498H1ZQ', 'UDYAM-GJ-06-0082017', '+91 96244 82618', 'navitechinfo@navitechteachnologies.in', 'C-140, Meghdoot Township, Zadeshwar', '392011', 'Anita Rajeshkumar Jaiswal', 'navitech-logo-mark.png'])
+  for (const fact of ['24AZVPJ3498H1ZQ', 'UDYAM-GJ-06-0082017', '+91 96244 82618', 'navitechinfo@navitechteachnologies.in', 'Gandhinagar, Gujarat, India', 'Anita Rajeshkumar Jaiswal', 'navitech-logo-mark.png'])
     if (!html.includes(fact)) fail(`${p}: missing "${fact}"`);
 
   // Links and resources.

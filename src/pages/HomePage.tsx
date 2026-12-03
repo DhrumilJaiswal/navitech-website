@@ -2,7 +2,7 @@ import { Icon } from '../components/Icon';
 import { ButtonLink, WhatsAppButton } from '../components/Buttons';
 import { ServiceCardGrid, type ValueItem } from '../components/Cards';
 import { allCards } from '../config/services';
-import { business, locationShort, whatsapp } from '../config/site';
+import { business, whatsapp } from '../config/site';
 import { HomeHero } from '../sections/HomeHero';
 import { CtaSection, SectionHead } from '../sections/PageSections';
 import { ProcessTimeline } from '../sections/ProcessTimeline';
@@ -14,7 +14,6 @@ const identity: { icon: IconName; text: string }[] = [
   { icon: 'i-shield', text: 'GST Registered Business' },
   { icon: 'i-badge', text: 'Udyam / MSME Registered Enterprise' },
   { icon: 'i-user', text: 'Sole Proprietorship' },
-  { icon: 'i-pin', text: locationShort },
 ];
 
 const commitments: ValueItem[] = [

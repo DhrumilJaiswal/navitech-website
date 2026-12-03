@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { services } from '../config/services';
-import { addressLines, business, whatsapp } from '../config/site';
+import { addressOneLine, business, whatsapp } from '../config/site';
 import type { PageMeta } from '../types';
 import { BrandLink, Tagline } from './Brand';
 import { EmailLink, WhatsAppTextLink } from './Buttons';
@@ -35,9 +35,7 @@ export function Footer({ meta }: { meta: PageMeta }) {
             <li>
               <Icon name="i-pin" />
               <address className="footer-address">
-                {addressLines[0]}
-                <br />
-                {addressLines[1]}
+                {addressOneLine}
               </address>
             </li>
             <li>

@@ -13,7 +13,7 @@ export const services: ServiceDetail[] = [
     "icon": "i-erp",
     "wa": "software",
     "short": "Custom business software and ERP modules shaped around how your organisation actually works.",
-    "metaDescription": "Custom business software, ERP modules, workflow automation and system integration from NAVITECH TECHNOLOGIES, Bharuch, Gujarat.",
+    "metaDescription": "Custom business software, ERP modules, workflow automation and system integration from NAVITECH TECHNOLOGIES, Gandhinagar, Gujarat.",
     "lead": "We plan and develop business software and ERP modules that organise your data, reduce repetitive manual work and connect the tools you already rely on.",
     "intro": "Every organisation runs on processes: orders, stock, approvals, billing, records and reports. When those processes live in paper registers and scattered spreadsheets, information becomes hard to trust and slow to find. Our focus is to understand your workflow first and then build software that fits it, delivered in sensible phases so you can start using the most important parts early.",
     "offerings": [
@@ -90,7 +90,7 @@ export const services: ServiceDetail[] = [
     "icon": "i-web",
     "wa": "web",
     "short": "Fast, responsive websites, portals and web applications built for clarity, accessibility and growth.",
-    "metaDescription": "Corporate websites, dynamic websites, CMS, web portals and web applications by NAVITECH TECHNOLOGIES, Bharuch, Gujarat.",
+    "metaDescription": "Corporate websites, dynamic websites, CMS, web portals and web applications by NAVITECH TECHNOLOGIES, Gandhinagar, Gujarat.",
     "lead": "From a clear corporate website to a full web application, we build responsive, accessible and maintainable web solutions that explain what you do and help people take action.",
     "intro": "Your website is often the first place people check before contacting you. It should load quickly, read well on a phone, work with a keyboard and screen reader, and be easy to keep up to date. For larger needs, a web application or portal can move day-to-day work online. We start with your goals and audience, then choose the simplest technology that meets them.",
     "offerings": [
@@ -163,7 +163,7 @@ export const services: ServiceDetail[] = [
     "icon": "i-mobile",
     "wa": "mobile",
     "short": "Android and business applications that put your services and workflows in people's pockets.",
-    "metaDescription": "Android applications, business mobile apps, app integrations and maintenance by NAVITECH TECHNOLOGIES, Bharuch, Gujarat.",
+    "metaDescription": "Android applications, business mobile apps, app integrations and maintenance by NAVITECH TECHNOLOGIES, Gandhinagar, Gujarat.",
     "lead": "We develop practical mobile applications for customers, field teams and internal operations, with a focus on usability, reliability and integration with your existing systems.",
     "intro": "A mobile app is worth building when it makes something genuinely easier: placing an order, recording a visit, checking stock or receiving an update. We help you decide whether an app, a mobile-friendly web application or both is the right step, and then build an experience that is simple to use and straightforward to maintain.",
     "offerings": [

@@ -6,9 +6,9 @@ export const pages = {
   home: {
     path: '/',
     title: 'Home',
-    fullTitle: 'NAVITECH TECHNOLOGIES | Software, ERP, Web & IT Services in Bharuch, Gujarat',
+    fullTitle: 'NAVITECH TECHNOLOGIES | Software, ERP, Web & IT Services in Gandhinagar, Gujarat',
     description:
-      'NAVITECH TECHNOLOGIES is a newly established IT services proprietorship in Bharuch, Gujarat, offering software and ERP development, websites, mobile apps, cloud solutions and IT consulting.',
+      'NAVITECH TECHNOLOGIES is a newly established IT services proprietorship in Gandhinagar, Gujarat, offering software and ERP development, websites, mobile apps, cloud solutions and IT consulting.',
     nav: 'home',
     bodyClass: 'page-home',
   },
@@ -16,7 +16,7 @@ export const pages = {
     path: '/about/',
     title: 'About Us',
     description:
-      'About NAVITECH TECHNOLOGIES, a newly established IT services sole proprietorship in Bharuch, Gujarat: vision, mission, core values and registration details.',
+      'About NAVITECH TECHNOLOGIES, a newly established IT services sole proprietorship in Gandhinagar, Gujarat: vision, mission, core values and registration details.',
     nav: 'about',
   },
   services: {
@@ -31,7 +31,7 @@ export const pages = {
     path: '/internships/',
     title: 'Internship & Project Training',
     description:
-      'Guided, project-based internship and training programme by NAVITECH TECHNOLOGIES, Bharuch. Transparent process: selection, onboarding, real project work, evaluation and completion documentation.',
+      'Guided, project-based internship and training programme by NAVITECH TECHNOLOGIES, Gandhinagar. Transparent process: selection, onboarding, real project work, evaluation and completion documentation.',
     nav: 'internship',
   },
   recruitment: {
@@ -45,7 +45,7 @@ export const pages = {
     path: '/contact/',
     title: 'Contact Us',
     description:
-      'Contact NAVITECH TECHNOLOGIES, Bharuch, Gujarat, on WhatsApp at +91 96244 82618, by email, or use the enquiry form, which prepares your message in WhatsApp.',
+      'Contact NAVITECH TECHNOLOGIES, Gandhinagar, Gujarat, on WhatsApp at +91 96244 82618, by email, or use the enquiry form, which prepares your message in WhatsApp.',
     nav: 'contact',
   },
   privacy: {

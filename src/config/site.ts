@@ -14,25 +14,17 @@ export const business = {
   activity: 'Services',
   gstin: '24AZVPJ3498H1ZQ',
   udyam: 'UDYAM-GJ-06-0082017',
+  /** Published location: city and state only (no street address or PIN code). */
   address: {
-    street: 'C-140, Meghdoot Township, Zadeshwar',
-    city: 'Bharuch',
+    city: 'Gandhinagar',
     region: 'Gujarat',
-    postalCode: '392011',
     country: 'India',
     countryCode: 'IN',
   },
 } as const;
 
-/** "Bharuch, Gujarat" - short location for strips and descriptions. */
-export const locationShort = `${business.address.city}, ${business.address.region}`;
-/** Full postal address on one line. */
-export const addressOneLine = `${business.address.street}, ${business.address.city}, ${business.address.region} ${business.address.postalCode}, ${business.address.country}`;
-/** Full postal address as display lines. */
-export const addressLines = [
-  `${business.address.street},`,
-  `${business.address.city}, ${business.address.region} ${business.address.postalCode}, ${business.address.country}`,
-] as const;
+/** "Gandhinagar, Gujarat, India" - the business address as shown everywhere. */
+export const addressOneLine = `${business.address.city}, ${business.address.region}, ${business.address.country}`;
 
 export const whatsapp = {
   /** Digits only, with country code. Used for every wa.me link. */

@@ -2,7 +2,7 @@ import { EmailLink, ButtonLink, WhatsAppButton } from '../components/Buttons';
 import { ValueGrid, type ValueItem } from '../components/Cards';
 import { Icon } from '../components/Icon';
 import { pages } from '../config/pages';
-import { addressLines, business, whatsapp } from '../config/site';
+import { addressOneLine, business, whatsapp } from '../config/site';
 import { CtaSection, PageHero, SectionHead } from '../sections/PageSections';
 import { asset } from '../services/links';
 
@@ -117,9 +117,7 @@ export function AboutPage() {
             <div className="dl-row">
               <dt>Business address</dt>
               <dd>
-                {addressLines[0]}
-                <br />
-                {addressLines[1]}
+                {addressOneLine}
               </dd>
             </div>
             <div className="dl-row"><dt>GSTIN</dt><dd className="mono">{business.gstin}</dd></div>

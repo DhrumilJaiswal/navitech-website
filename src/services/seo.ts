@@ -48,10 +48,8 @@ export function jsonLd(): Record<string, unknown> {
     founder: { '@type': 'Person', name: business.proprietor },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: business.address.street,
       addressLocality: business.address.city,
       addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
       addressCountry: business.address.countryCode,
     },
     areaServed: 'IN',

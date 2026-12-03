@@ -5,6 +5,8 @@ its output (`wwwroot/`), and the plain HTML copy (`html-site/`) that is currentl
 
 > **Update, 2 December 2026:** after the migration, the .NET generator, its output and the plain HTML copy were removed from this repository. They are archived in `D:\Personal\Self\Navitech\navitech-dotnet-backup-2026-12-02.zip` and in the git history. Paths below that mention them refer to that archive.
 
+> **Update, 3 December 2026:** at the owner's request, the published address is now **Gandhinagar, Gujarat, India**, with no street address or PIN code. It is used in the footer, About, Contact, legal pages, titles, descriptions and JSON-LD. The "Bharuch, Gujarat" chip on the home page was removed, and `qa.mjs` now fails if the old Bharuch address appears. Mentions of Bharuch below describe the state at the time of the migration.
+
 ## 1. Audit summary
 
 | Area | Findings |

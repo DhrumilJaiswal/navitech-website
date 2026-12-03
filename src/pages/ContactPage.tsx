@@ -2,7 +2,7 @@ import { EmailLink, WhatsAppTextLink } from '../components/Buttons';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { Icon } from '../components/Icon';
 import { pages } from '../config/pages';
-import { addressLines, business, whatsapp } from '../config/site';
+import { addressOneLine, business, whatsapp } from '../config/site';
 import { PageHero } from '../sections/PageSections';
 import { telLink } from '../services/links';
 import type { WaTopic } from '../types';
@@ -66,9 +66,7 @@ export function ContactPage() {
                 <div>
                   <p className="info-label">Business address</p>
                   <address className="info-value">
-                    {addressLines[0]}
-                    <br />
-                    {addressLines[1]}
+                    {addressOneLine}
                   </address>
                   <p className="info-meta">Meetings by prior appointment.</p>
                 </div>

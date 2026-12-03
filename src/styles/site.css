@@ -278,14 +278,12 @@ main:focus { outline: none; }
 
 /* ---------- identity strip ---------- */
 .identity { position: relative; border-block: 1px solid var(--line); background: linear-gradient(90deg, transparent, rgba(14, 31, 58, .6), transparent); }
-.identity-list { display: grid; grid-template-columns: repeat(4, 1fr); }
+.identity-list { display: grid; grid-template-columns: repeat(3, 1fr); }
 .identity-list li { display: flex; align-items: center; justify-content: center; gap: .7rem; padding: 1.4rem 1rem; color: #CFD9E4; font-size: .93rem; font-weight: 550; text-align: left; }
 .identity-list li + li { border-left: 1px solid var(--line); }
 .identity-list .icon { color: var(--teal); width: 22px; height: 22px; }
 @media (max-width: 900px) {
-  .identity-list { grid-template-columns: repeat(2, 1fr); }
-  .identity-list li:nth-child(3) { border-left: 0; }
-  .identity-list li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .identity-list li { padding: 1.2rem .75rem; font-size: .88rem; }
 }
 @media (max-width: 480px) {
   .identity-list { grid-template-columns: 1fr; }
