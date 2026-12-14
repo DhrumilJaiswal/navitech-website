@@ -2,8 +2,10 @@
 // Any detail with an empty value is hidden. While every value is empty, the page shows
 // "Programme details are being finalised." instead of the details list.
 // INTERNAL: fee and cohort date stay hidden until the proprietor confirms them in writing.
-// Confirmed by the proprietor (14 December 2026): online only; for final-year / final-semester students.
-// NOT yet confirmed: which courses are eligible, duration, fee, stipend or other benefits. Keep them hidden.
+// Confirmed by the proprietor (14 December 2026): hybrid (online and in-person sessions); for final-year /
+// final-semester students; unpaid (no stipend).
+// NOT yet confirmed: in-person venue, whether in-person attendance is required, which courses are eligible,
+// duration, fee or other benefits. Keep them hidden and never call the programme "free".
 
 import type { Faq } from '../types';
 
@@ -31,7 +33,7 @@ export const internship = {
   /** yyyy-MM-dd. Hidden automatically once the date has passed (at build time and in the browser). */
   cohortDate: '',
   details: [
-    { label: 'Mode', value: 'Online, for students anywhere in Gujarat' },
+    { label: 'Mode', value: 'Hybrid: online and in-person sessions' },
     { label: 'Eligibility', value: 'Final-year and final-semester students' },
     { label: 'Duration', value: '' },
     { label: 'Weekly hours', value: '' },
@@ -64,8 +66,8 @@ export const internship = {
 /** Internship FAQs. Shown on the page and published as FAQPage structured data, so both always match. */
 export const internshipFaqs: Faq[] = [
   {
-    q: 'Is this internship online?',
-    a: 'Yes. The programme is run fully online, so final-year and final-semester students from anywhere in Gujarat can take part without travelling to Gandhinagar.',
+    q: 'Is this internship online or in person?',
+    a: 'It is a hybrid programme that combines online sessions with in-person sessions. The venue, schedule and in-person attendance arrangements are shared during the eligibility discussion, before you enrol.',
   },
   {
     q: 'Who can apply?',

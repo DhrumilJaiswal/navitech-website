@@ -74,7 +74,7 @@ export function breadcrumbLd(meta: PageMeta): Record<string, unknown> | null {
 /**
  * Internship page only: the programme as a schema.org Course, and its FAQs as FAQPage.
  * Not JobPosting: the programme is unpaid training, not employment. Only confirmed facts are included
- * (online mode, final-year / final-semester audience, tracks). Course names appear only when
+ * (hybrid mode, final-year / final-semester audience, tracks). Course names appear only when
  * internship.showCourses is true; duration, fee and stipend are left out until they are confirmed.
  */
 export function internshipLd(meta: PageMeta): Record<string, unknown>[] {
@@ -83,9 +83,9 @@ export function internshipLd(meta: PageMeta): Record<string, unknown>[] {
     {
       '@context': 'https://schema.org',
       '@type': 'Course',
-      name: 'Online Internship & Project Training',
+      name: 'Hybrid Internship & Project Training',
       description:
-        'A guided, project-based online internship for final-year and final-semester college students across Gujarat, covering web development, .NET / software & ERP and mobile app development.',
+        'A guided, project-based hybrid internship, combining online and in-person sessions, for final-year and final-semester college students in Gujarat, covering web development, .NET / software & ERP and mobile app development.',
       url: absoluteUrl(meta.path),
       provider: { '@type': 'Organization', name: business.name, url: `${site.origin}/` },
       audience: {
@@ -96,7 +96,7 @@ export function internshipLd(meta: PageMeta): Record<string, unknown>[] {
           : 'Final-year and final-semester college students',
       },
       teaches: internship.tracks.map((t) => t.title),
-      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Blended' },
     },
     {
       '@context': 'https://schema.org',

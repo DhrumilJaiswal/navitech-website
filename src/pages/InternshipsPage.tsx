@@ -63,13 +63,13 @@ export function InternshipsPage() {
     <>
       <PageHero
         meta={meta}
-        eyebrow="Internship & Project Training · Online · Gujarat"
+        eyebrow="Internship & Project Training · Hybrid · Gujarat"
         title={
           <>
-            Online Internship for <span className="grad-text">Final-Year Students</span>
+            Hybrid Internship for <span className="grad-text">Final-Year Students</span>
           </>
         }
-        lead="A guided, project-based online internship for final-year and final-semester college students across Gujarat. Get hands-on exposure to how software is planned, built, tested and presented."
+        lead="A guided, project-based hybrid internship, combining online and in-person sessions, for final-year and final-semester college students in Gujarat. Get hands-on exposure to how software is planned, built, tested and presented."
         actions={
           <>
             <WhatsAppButton topic="internship" srSuffix=" on WhatsApp (opens in a new tab)">
@@ -135,7 +135,7 @@ export function InternshipsPage() {
         <section className="section section-alt" id="who-can-apply" aria-labelledby="eligibility-title">
           <div className="container">
             <SectionHead eyebrow="Who can apply" id="eligibility-title" title="For final-year and final-semester students">
-              The online internship is open to students in their final year or final semester of these courses, from any college in
+              The internship is open to students in their final year or final semester of these courses, from any college in
               Gujarat.
             </SectionHead>
             <ValueGrid items={internship.courses.map((c) => ({ icon: 'i-grad', title: c.title, text: c.description }))} columns={4} />

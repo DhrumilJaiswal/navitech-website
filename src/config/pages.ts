@@ -30,9 +30,9 @@ export const pages = {
   internships: {
     path: '/internships/',
     title: 'Internship & Project Training',
-    fullTitle: 'Online Internship for Final-Year Students in Gujarat | NAVITECH',
+    fullTitle: 'Hybrid Internship for Final-Year Students in Gujarat | NAVITECH',
     description:
-      'Online internship for final-year and final-semester college students across Gujarat. Guided, project-based learning with a transparent selection process.',
+      'Hybrid internship with online and in-person sessions for final-year and final-semester college students across Gujarat. Guided, project-based learning.',
     nav: 'internship',
   },
   recruitment: {

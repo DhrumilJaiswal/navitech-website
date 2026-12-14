@@ -77,13 +77,15 @@ for (const p of pages) {
       fail(`${p}: JSON-LD does not parse: ${e.message}`);
     }
   }
-  // Internship page targets online internships for final-year students, with Course + FAQPage data.
+  // Internship page targets hybrid internships for final-year students, with Course + FAQPage data.
   // JobPosting is never allowed: the programme is unpaid training, not employment.
   const ldTypes = lds.map((ld) => { try { return JSON.parse(ld)['@type']; } catch { return null; } });
   if (ldTypes.includes('JobPosting')) fail(`${p}: JobPosting structured data is not allowed`);
   if (p === '/internships/') {
     if (!ldTypes.includes('Course') || !ldTypes.includes('FAQPage')) fail('/internships/: missing Course or FAQPage JSON-LD');
-    if (!/<title>Online Internship for Final-Year Students/.test(html)) fail('/internships/: title does not target online internships');
+    if (!/<title>Hybrid Internship for Final-Year Students/.test(html)) fail('/internships/: title does not target hybrid internships');
+    // The programme is hybrid: the page must not claim it is fully online or remote.
+    if (/fully online|online only|online-only|anywhere in Gujarat|\bremote\b/i.test(html)) fail('/internships/: still describes the programme as online-only');
     const faq = lds.map((ld) => JSON.parse(ld)).find((o) => o['@type'] === 'FAQPage');
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
     for (const q of faq?.mainEntity ?? []) if (!html.includes(esc(q.name))) fail(`/internships/: FAQ "${q.name}" is not shown on the page`);
