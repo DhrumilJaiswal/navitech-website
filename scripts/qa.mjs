@@ -77,6 +77,20 @@ for (const p of pages) {
       fail(`${p}: JSON-LD does not parse: ${e.message}`);
     }
   }
+  // Internship page targets online internships for final-year students, with Course + FAQPage data.
+  // JobPosting is never allowed: the programme is unpaid training, not employment.
+  const ldTypes = lds.map((ld) => { try { return JSON.parse(ld)['@type']; } catch { return null; } });
+  if (ldTypes.includes('JobPosting')) fail(`${p}: JobPosting structured data is not allowed`);
+  if (p === '/internships/') {
+    if (!ldTypes.includes('Course') || !ldTypes.includes('FAQPage')) fail('/internships/: missing Course or FAQPage JSON-LD');
+    if (!/<title>Online Internship for Final-Year Students/.test(html)) fail('/internships/: title does not target online internships');
+    const faq = lds.map((ld) => JSON.parse(ld)).find((o) => o['@type'] === 'FAQPage');
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
+    for (const q of faq?.mainEntity ?? []) if (!html.includes(esc(q.name))) fail(`/internships/: FAQ "${q.name}" is not shown on the page`);
+    // Course eligibility is published only when the "Who can apply" section is switched on (internship.showCourses).
+    if (!html.includes('id="who-can-apply"') && /\b(BCA|MCA|B\.Tech|B\.E\.|B\.Sc|M\.Sc|Diploma)\b/.test(html))
+      fail('/internships/: names eligible courses while course eligibility is unconfirmed (showCourses is false)');
+  }
   // Only JSON-LD may be inline; executable scripts must be external files (CSP script-src 'self').
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)) if (!m[1].includes('application/ld+json')) fail(`${p}: inline script found`);
   if (/\sstyle="/.test(html)) fail(`${p}: inline style attribute (blocked by the CSP)`);

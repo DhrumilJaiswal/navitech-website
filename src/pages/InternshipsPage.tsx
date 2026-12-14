@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ButtonLink, WhatsAppButton } from '../components/Buttons';
 import { ApproachList, FaqList, Notice, ValueGrid, type ValueItem } from '../components/Cards';
-import { internship } from '../config/internship';
+import { internship, internshipFaqs } from '../config/internship';
 import { pages } from '../config/pages';
 import { business, whatsapp } from '../config/site';
 import { CtaSection, PageHero, SectionHead } from '../sections/PageSections';
@@ -28,16 +28,6 @@ const commitments = [
   { title: 'Certificates reflect real work', text: 'Completion documentation requires verified participation, project work and evaluation.' },
   { title: 'No backdated or false records', text: 'We do not issue backdated documents, experience letters, relieving letters or employer references for work that did not happen.' },
   { title: 'Clear terms, no hidden charges', text: 'Any fee, schedule and refund or cancellation terms are stated in writing before you enrol.' },
-];
-
-const faqs = [
-  { q: 'Is this a paid internship?', a: 'No. This is a structured learning and project-training programme. Participants are not employees and do not receive payment. If a programme fee applies, the amount and terms will be stated clearly before you enrol.' },
-  { q: 'Will my college accept this programme?', a: "That decision belongs only to your college or university. We recommend confirming your institution's requirements before applying. We cannot guarantee acceptance, academic credit or any exemption." },
-  { q: 'When will I receive a joining letter?', a: 'Joining documentation is issued only after the eligibility discussion, selection and onboarding. It is not issued instantly and is not available separately.' },
-  { q: 'When do I receive a completion certificate?', a: 'Only after you have genuinely participated in the programme and completed its requirements, including assigned project work and evaluation.' },
-  { q: 'Can you provide an experience letter or a backdated certificate?', a: 'No. We do not issue experience letters, relieving letters, employer references or backdated documents for work that was not actually done.' },
-  { q: 'What tracks, duration and schedule are available?', a: 'These details will be published on this page once finalised. Until then, message us on WhatsApp and we will share confirmed information as soon as it is available.' },
-  { q: 'Is there a refund or cancellation policy?', a: 'Refund and cancellation terms will be shared in writing, together with any fee, before you enrol.' },
 ];
 
 const todayISO = (d = new Date()) =>
@@ -73,13 +63,13 @@ export function InternshipsPage() {
     <>
       <PageHero
         meta={meta}
-        eyebrow="Internship & Project Training"
+        eyebrow="Internship & Project Training · Online · Gujarat"
         title={
           <>
-            Build Practical Skills Through <span className="grad-text">Guided Project Experience</span>
+            Online Internship for <span className="grad-text">Final-Year Students</span>
           </>
         }
-        lead="A structured learning and project-training opportunity for students who want hands-on exposure to how software is planned, built, tested and presented."
+        lead="A guided, project-based online internship for final-year and final-semester college students across Gujarat. Get hands-on exposure to how software is planned, built, tested and presented."
         actions={
           <>
             <WhatsAppButton topic="internship" srSuffix=" on WhatsApp (opens in a new tab)">
@@ -119,7 +109,8 @@ export function InternshipsPage() {
                   ))}
                 </dl>
                 <p className="fine-print">
-                  Programme terms, including any fee and refund or cancellation conditions, are shared in writing before enrolment.
+                  Duration, weekly schedule and programme terms, including any fee and refund or cancellation conditions, are shared in
+                  writing before enrolment.
                 </p>
               </>
             ) : (
@@ -140,7 +131,27 @@ export function InternshipsPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="objectives-title">
+      {internship.showCourses && (
+        <section className="section section-alt" id="who-can-apply" aria-labelledby="eligibility-title">
+          <div className="container">
+            <SectionHead eyebrow="Who can apply" id="eligibility-title" title="For final-year and final-semester students">
+              The online internship is open to students in their final year or final semester of these courses, from any college in
+              Gujarat.
+            </SectionHead>
+            <ValueGrid items={internship.courses.map((c) => ({ icon: 'i-grad', title: c.title, text: c.description }))} columns={4} />
+            <div className="hero-actions section-actions reveal">
+              <WhatsAppButton topic="internship" srSuffix=" on WhatsApp (opens in a new tab)">
+                Apply on WhatsApp
+              </WhatsAppButton>
+              <ButtonLink to="/contact/?interest=internship" variant="ghost">
+                Use the enquiry form
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={internship.showCourses ? 'section' : 'section section-alt'} aria-labelledby="objectives-title">
         <div className="container">
           <SectionHead eyebrow="Learning objectives" id="objectives-title" title="Skills you work towards">
             The aim is real capability, built through guided practice and honest feedback.
@@ -200,7 +211,7 @@ export function InternshipsPage() {
               or class exemption, NOC or relieving clearance. Please check your institution&apos;s rules before applying.
             </p>
           </Notice>
-          <FaqList faqs={faqs} />
+          <FaqList faqs={internshipFaqs} />
         </div>
       </section>
 

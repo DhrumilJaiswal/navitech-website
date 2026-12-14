@@ -2,6 +2,7 @@
 //  - at build time, scripts/prerender.mjs writes these tags into each static HTML file;
 //  - in the browser, usePageMeta() updates them after client-side navigation.
 import { business, email, site, whatsapp } from '../config/site';
+import { internship, internshipFaqs } from '../config/internship';
 import { services } from '../config/services';
 import type { PageMeta } from '../types';
 import { absoluteUrl } from './links';
@@ -70,6 +71,45 @@ export function breadcrumbLd(meta: PageMeta): Record<string, unknown> | null {
   };
 }
 
+/**
+ * Internship page only: the programme as a schema.org Course, and its FAQs as FAQPage.
+ * Not JobPosting: the programme is unpaid training, not employment. Only confirmed facts are included
+ * (online mode, final-year / final-semester audience, tracks). Course names appear only when
+ * internship.showCourses is true; duration, fee and stipend are left out until they are confirmed.
+ */
+export function internshipLd(meta: PageMeta): Record<string, unknown>[] {
+  if (meta.path !== '/internships/') return [];
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: 'Online Internship & Project Training',
+      description:
+        'A guided, project-based online internship for final-year and final-semester college students across Gujarat, covering web development, .NET / software & ERP and mobile app development.',
+      url: absoluteUrl(meta.path),
+      provider: { '@type': 'Organization', name: business.name, url: `${site.origin}/` },
+      audience: {
+        '@type': 'EducationalAudience',
+        educationalRole: 'student',
+        audienceType: internship.showCourses
+          ? `Final-year and final-semester students of ${internship.courses.map((c) => c.title).join(', ')}`
+          : 'Final-year and final-semester college students',
+      },
+      teaches: internship.tracks.map((t) => t.title),
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: internshipFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ];
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** JSON safe to place inside <script>: no "</script>" or "<!--" can be formed. */
 const scriptJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -99,6 +139,7 @@ export function headHtml(meta: PageMeta): string {
     `<meta name="twitter:image" content="${esc(h.ogImage)}">`,
     `<script type="application/ld+json">${scriptJson(jsonLd())}</script>`,
     crumbs ? `<script type="application/ld+json">${scriptJson(crumbs)}</script>` : '',
+    ...internshipLd(meta).map((o) => `<script type="application/ld+json">${scriptJson(o)}</script>`),
   ]
     .filter(Boolean)
     .join('\n');

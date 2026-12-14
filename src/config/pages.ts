@@ -30,8 +30,9 @@ export const pages = {
   internships: {
     path: '/internships/',
     title: 'Internship & Project Training',
+    fullTitle: 'Online Internship for Final-Year Students in Gujarat | NAVITECH',
     description:
-      'Guided, project-based internship and training programme by NAVITECH TECHNOLOGIES, Gandhinagar. Transparent process: selection, onboarding, real project work, evaluation and completion documentation.',
+      'Online internship for final-year and final-semester college students across Gujarat. Guided, project-based learning with a transparent selection process.',
     nav: 'internship',
   },
   recruitment: {

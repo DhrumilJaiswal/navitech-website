@@ -25,3 +25,6 @@ address {
 .dl-card a[href^='mailto:'] {
   overflow-wrap: anywhere;
 }
+
+/* Button row under a section grid (internship "Who can apply"). */
+.section-actions { margin-top: 2rem; }
