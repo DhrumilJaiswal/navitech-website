@@ -213,7 +213,8 @@ export function InternshipsPage() {
             <p>
               <strong>Academic recognition:</strong> each college or university decides for itself whether to accept a programme for
               credit, internship requirements or attendance. {business.name} does not guarantee approval, academic credit, attendance
-              or class exemption, NOC or relieving clearance. Please check your institution&apos;s rules before applying.
+              or class exemption, NOC or relieving clearance. Please check your institution&apos;s rules before applying. Our{' '}
+              <Link to={pages.guideFinalSemester.path}>final-semester internship guide</Link> lists what to confirm with your college.
             </p>
           </Notice>
           <FaqList faqs={internshipFaqs} />

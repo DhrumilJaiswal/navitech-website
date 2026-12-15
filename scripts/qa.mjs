@@ -19,6 +19,7 @@ const expected = [
   '/', '/about/', '/services/', '/services/software-erp/', '/services/web-development/', '/services/mobile-apps/',
   '/services/it-consulting/', '/services/saas-cloud/', '/services/government-it/', '/internships/', '/recruitment/',
   '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/', '/guides/online-vs-offline-internship/',
+  '/guides/final-semester-internship/',
 ];
 const fileFor = (p) => (p.endsWith('/') ? path.join(dist, p, 'index.html') : path.join(dist, p));
 
@@ -85,6 +86,7 @@ for (const p of pages) {
     if (!ldTypes.includes('Course') || !ldTypes.includes('FAQPage')) fail('/internships/: missing Course or FAQPage JSON-LD');
     if (!/<title>Hybrid Internship for Final-Year Students/.test(html)) fail('/internships/: title does not target hybrid internships');
     if (!html.includes('href="/guides/online-vs-offline-internship/"')) fail('/internships/: missing the link to the online vs offline vs hybrid guide');
+    if (!html.includes('href="/guides/final-semester-internship/"')) fail('/internships/: missing the link to the final-semester guide');
     // The programme is hybrid: the page must not claim it is fully online or remote.
     if (/fully online|online only|online-only|anywhere in Gujarat|\bremote\b/i.test(html)) fail('/internships/: still describes the programme as online-only');
     const faq = lds.map((ld) => JSON.parse(ld)).find((o) => o['@type'] === 'FAQPage');
@@ -122,6 +124,8 @@ for (const p of pages) {
     if (!text.includes('communicated in writing before enrolment')) fail(`${p}: missing the written-fee-terms statement`);
     if (/\b\d+\s*(weeks?|months?)\b/i.test(text)) fail(`${p}: states a duration`);
     if (/\b(BCA|MCA|B\.Tech|B\.E\.|B\.Sc|M\.Sc)\b/.test(text)) fail(`${p}: names eligible courses (unconfirmed)`);
+    if (p === '/guides/online-vs-offline-internship/' && !html.includes('href="/guides/final-semester-internship/"')) fail(`${p}: missing the link to the final-semester guide`);
+    if (p === '/guides/final-semester-internship/' && !/href="\/guides\/online-vs-offline-internship\/(#[^"]*)?"/.test(html)) fail(`${p}: missing the link to the online vs offline vs hybrid guide`);
   }
   // Only JSON-LD may be inline; executable scripts must be external files (CSP script-src 'self').
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)) if (!m[1].includes('application/ld+json')) fail(`${p}: inline script found`);

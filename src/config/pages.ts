@@ -82,6 +82,19 @@ export const pages = {
       modified: '2026-12-15',
     },
   },
+  guideFinalSemester: {
+    path: '/guides/final-semester-internship/',
+    title: 'Final-Semester Internship Guide',
+    fullTitle: 'Final-Semester Internship: How to Find and Choose One | NAVITECH',
+    description:
+      'How final-semester students in Gujarat can find and evaluate an internship: check college rules first, questions to ask organisations, and mistakes to avoid.',
+    nav: '',
+    article: {
+      headline: 'How to Find an Internship in Your Final Semester',
+      published: '2026-12-15',
+      modified: '2026-12-15',
+    },
+  },
   notFound: {
     path: '/404.html',
     title: 'Page not found',
@@ -111,6 +124,7 @@ export const allPages: PageMeta[] = [
   pages.terms,
   pages.disclaimer,
   pages.guideInternshipModes,
+  pages.guideFinalSemester,
   pages.notFound,
 ];
 
