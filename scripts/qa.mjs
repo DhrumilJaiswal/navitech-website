@@ -19,7 +19,7 @@ const expected = [
   '/', '/about/', '/services/', '/services/software-erp/', '/services/web-development/', '/services/mobile-apps/',
   '/services/it-consulting/', '/services/saas-cloud/', '/services/government-it/', '/internships/', '/recruitment/',
   '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/', '/guides/online-vs-offline-internship/',
-  '/guides/final-semester-internship/',
+  '/guides/final-semester-internship/', '/guides/genuine-internship-checklist/',
 ];
 const fileFor = (p) => (p.endsWith('/') ? path.join(dist, p, 'index.html') : path.join(dist, p));
 
@@ -125,6 +125,11 @@ for (const p of pages) {
     if (/\b\d+\s*(weeks?|months?)\b/i.test(text)) fail(`${p}: states a duration`);
     if (/\b(BCA|MCA|B\.Tech|B\.E\.|B\.Sc|M\.Sc)\b/.test(text)) fail(`${p}: names eligible courses (unconfirmed)`);
     if (p === '/guides/online-vs-offline-internship/' && !html.includes('href="/guides/final-semester-internship/"')) fail(`${p}: missing the link to the final-semester guide`);
+    if (p === '/guides/genuine-internship-checklist/') {
+      for (const g of ['/guides/online-vs-offline-internship/', '/guides/final-semester-internship/'])
+        if (!new RegExp(`href="${g.replace(/\//g, '\\/')}(#[^"]*)?"`).test(html)) fail(`${p}: missing the link to ${g}`);
+      if ((html.match(/type="checkbox"/g) || []).length < 10) fail(`${p}: checklist is missing`);
+    }
     if (p === '/guides/final-semester-internship/' && !/href="\/guides\/online-vs-offline-internship\/(#[^"]*)?"/.test(html)) fail(`${p}: missing the link to the online vs offline vs hybrid guide`);
   }
   // Only JSON-LD may be inline; executable scripts must be external files (CSP script-src 'self').

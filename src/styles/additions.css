@@ -60,3 +60,15 @@ address {
 .guide-checks dt { color: var(--text); font-weight: 600; margin-bottom: 0.3rem; }
 .guide-checks dd { margin: 0; color: #C3CFDB; font-size: 0.95rem; }
 @media (max-width: 640px) { .guide-checks { grid-template-columns: 1fr; } }
+/* Two-column comparison (genuine vs caution) needs less width than the three-mode table. */
+.guide-table-2 { min-width: 520px; }
+/* Tick-box checklist (Guide 3). Ticks stay on the page only; nothing is saved or sent. */
+.guide-checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0 0.5rem; }
+.guide-checklist fieldset { margin: 0; padding: 0.85rem 1rem 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.02); min-width: 0; }
+.guide-checklist legend { padding: 0 0.4rem; color: var(--teal); font-weight: 600; }
+.guide-checklist ul { list-style: none; padding: 0; margin: 0; }
+.guide-checklist li { margin-bottom: 0.55rem; }
+.guide-checklist label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; color: #C3CFDB; font-size: 0.95rem; }
+.guide-checklist input { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; accent-color: var(--teal); }
+.guide-checklist input:checked + span { color: var(--text); }
+@media (max-width: 640px) { .guide-checklist { grid-template-columns: 1fr; } .guide-table-2 { min-width: 0; } }

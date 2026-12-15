@@ -95,6 +95,19 @@ export const pages = {
       modified: '2026-12-15',
     },
   },
+  guideGenuineInternship: {
+    path: '/guides/genuine-internship-checklist/',
+    title: 'Genuine Internship Checklist',
+    fullTitle: 'Genuine Internship Checklist: How to Avoid Scams | NAVITECH',
+    description:
+      'A checklist for final-year students in Gujarat: verify the organisation, project work, certificates, fees vs stipend, college acceptance and scam warning signs.',
+    nav: '',
+    article: {
+      headline: 'How to Identify a Genuine Internship: A Checklist for Students',
+      published: '2026-12-15',
+      modified: '2026-12-15',
+    },
+  },
   notFound: {
     path: '/404.html',
     title: 'Page not found',
@@ -125,6 +138,7 @@ export const allPages: PageMeta[] = [
   pages.disclaimer,
   pages.guideInternshipModes,
   pages.guideFinalSemester,
+  pages.guideGenuineInternship,
   pages.notFound,
 ];
 

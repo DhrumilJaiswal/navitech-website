@@ -6,6 +6,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { InternshipsPage } from './pages/InternshipsPage';
 import { GuideFinalSemesterPage } from './pages/GuideFinalSemesterPage';
+import { GuideGenuineInternshipPage } from './pages/GuideGenuineInternshipPage';
 import { GuideInternshipModesPage } from './pages/GuideInternshipModesPage';
 import { DisclaimerPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -32,6 +33,7 @@ export function App() {
         <Route path="disclaimer" element={<DisclaimerPage />} />
         <Route path="guides/online-vs-offline-internship" element={<GuideInternshipModesPage />} />
         <Route path="guides/final-semester-internship" element={<GuideFinalSemesterPage />} />
+        <Route path="guides/genuine-internship-checklist" element={<GuideGenuineInternshipPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
