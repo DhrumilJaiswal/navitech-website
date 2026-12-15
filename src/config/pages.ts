@@ -69,6 +69,19 @@ export const pages = {
       'Disclaimer for the NAVITECH TECHNOLOGIES website: general information, no guarantees, registration details and third-party services.',
     nav: 'disclaimer',
   },
+  guideInternshipModes: {
+    path: '/guides/online-vs-offline-internship/',
+    title: 'Online vs Offline vs Hybrid Internship',
+    fullTitle: 'Online vs Offline vs Hybrid Internship: How to Choose | NAVITECH',
+    description:
+      'Online, offline or hybrid internship? A clear comparison for final-year students: how each mode works, its pros and cons, and what to check before you join.',
+    nav: '',
+    article: {
+      headline: 'Online, Offline or Hybrid Internship: Which Is Right for You?',
+      published: '2026-12-15',
+      modified: '2026-12-15',
+    },
+  },
   notFound: {
     path: '/404.html',
     title: 'Page not found',
@@ -97,6 +110,7 @@ export const allPages: PageMeta[] = [
   pages.privacy,
   pages.terms,
   pages.disclaimer,
+  pages.guideInternshipModes,
   pages.notFound,
 ];
 

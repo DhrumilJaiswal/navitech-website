@@ -18,7 +18,7 @@ const fail = (msg) => errors.push(msg);
 const expected = [
   '/', '/about/', '/services/', '/services/software-erp/', '/services/web-development/', '/services/mobile-apps/',
   '/services/it-consulting/', '/services/saas-cloud/', '/services/government-it/', '/internships/', '/recruitment/',
-  '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/',
+  '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/', '/guides/online-vs-offline-internship/',
 ];
 const fileFor = (p) => (p.endsWith('/') ? path.join(dist, p, 'index.html') : path.join(dist, p));
 
@@ -84,6 +84,7 @@ for (const p of pages) {
   if (p === '/internships/') {
     if (!ldTypes.includes('Course') || !ldTypes.includes('FAQPage')) fail('/internships/: missing Course or FAQPage JSON-LD');
     if (!/<title>Hybrid Internship for Final-Year Students/.test(html)) fail('/internships/: title does not target hybrid internships');
+    if (!html.includes('href="/guides/online-vs-offline-internship/"')) fail('/internships/: missing the link to the online vs offline vs hybrid guide');
     // The programme is hybrid: the page must not claim it is fully online or remote.
     if (/fully online|online only|online-only|anywhere in Gujarat|\bremote\b/i.test(html)) fail('/internships/: still describes the programme as online-only');
     const faq = lds.map((ld) => JSON.parse(ld)).find((o) => o['@type'] === 'FAQPage');
@@ -92,6 +93,35 @@ for (const p of pages) {
     // Course eligibility is published only when the "Who can apply" section is switched on (internship.showCourses).
     if (!html.includes('id="who-can-apply"') && /\b(BCA|MCA|B\.Tech|B\.E\.|B\.Sc|M\.Sc|Diploma)\b/.test(html))
       fail('/internships/: names eligible courses while course eligibility is unconfirmed (showCourses is false)');
+  }
+  // Guides: Article structured data matching the H1, og:type article, links to /internships/, and only confirmed facts.
+  if (p.startsWith('/guides/')) {
+    const article = lds.map((ld) => JSON.parse(ld)).find((o) => o['@type'] === 'Article');
+    const h1 = (one(/<h1[^>]*>([\s\S]*?)<\/h1>/) || '').replace(/<[^>]+>/g, '').trim();
+    if (!article) fail(`${p}: missing Article JSON-LD`);
+    else {
+      if (article.headline !== h1.replace(/&#x27;/g, "'")) fail(`${p}: Article headline "${article.headline}" does not match the H1 "${h1}"`);
+      if (article.mainEntityOfPage !== origin + p) fail(`${p}: Article mainEntityOfPage wrong`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(article.datePublished || '') || !article.dateModified) fail(`${p}: Article dates missing`);
+      if (article.author?.name !== 'NAVITECH TECHNOLOGIES') fail(`${p}: Article author wrong`);
+    }
+    if (!html.includes('<meta property="og:type" content="article">')) fail(`${p}: og:type is not article`);
+    if (!html.toLowerCase().includes(`<time datetime="${article?.datePublished}"`)) fail(`${p}: visible publish date missing`);
+    const toInternships = [...html.matchAll(/<main[\s\S]*?<\/main>/g)].join('').match(/href="\/internships\/(#[^"]*)?"/g) || [];
+    if (toInternships.length < 3) fail(`${p}: only ${toInternships.length} in-content links to /internships/ (expected at least 3)`);
+    const title = one(/<title>([^<]+)<\/title>/) || '';
+    if (title.length > 65) fail(`${p}: title is ${title.length} characters (max 65)`);
+    const desc = one(/<meta name="description" content="([^"]+)"/) || '';
+    if (desc.length < 120 || desc.length > 160) fail(`${p}: description is ${desc.length} characters (120-160)`);
+    // No unconfirmed or misleading claims: never "free", no guarantees, no stipend claim, no named venue or duration.
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    if (/\bfree\b/i.test(text)) fail(`${p}: uses the word "free"`);
+    if (/guarantee/i.test(text.replace(/no placement guarantees/gi, ''))) fail(`${p}: mentions a guarantee`);
+    if (/receive a stipend(?! or salary)/i.test(text) || /\bpaid internship\b/i.test(text)) fail(`${p}: suggests a stipend`);
+    if (!text.includes('do not receive a stipend or salary')) fail(`${p}: missing the "no stipend" statement`);
+    if (!text.includes('communicated in writing before enrolment')) fail(`${p}: missing the written-fee-terms statement`);
+    if (/\b\d+\s*(weeks?|months?)\b/i.test(text)) fail(`${p}: states a duration`);
+    if (/\b(BCA|MCA|B\.Tech|B\.E\.|B\.Sc|M\.Sc)\b/.test(text)) fail(`${p}: names eligible courses (unconfirmed)`);
   }
   // Only JSON-LD may be inline; executable scripts must be external files (CSP script-src 'self').
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)) if (!m[1].includes('application/ld+json')) fail(`${p}: inline script found`);

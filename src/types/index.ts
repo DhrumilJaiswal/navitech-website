@@ -71,4 +71,12 @@ export interface PageMeta {
   bodyClass?: string;
   /** false for the 404 page: noindex, no canonical, not in the sitemap. */
   indexable?: boolean;
+  /** Guides only: published as og:type "article" with schema.org Article structured data. */
+  article?: {
+    /** The visible H1, used as the Article headline. */
+    headline: string;
+    /** ISO dates (YYYY-MM-DD). */
+    published: string;
+    modified: string;
+  };
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { ButtonLink, WhatsAppButton } from '../components/Buttons';
 import { ApproachList, FaqList, Notice, ValueGrid, type ValueItem } from '../components/Cards';
 import { internship, internshipFaqs } from '../config/internship';
@@ -95,6 +96,10 @@ export function InternshipsPage() {
             <p className="lead-muted">
               Its purpose is to build practical skills, so documentation is linked to genuine participation and is never sold
               separately.
+            </p>
+            <p className="lead-muted">
+              Not sure whether a hybrid format suits you? Read our guide comparing{' '}
+              <Link to={pages.guideInternshipModes.path}>online, offline and hybrid internships</Link>.
             </p>
           </div>
           <div className="reveal">

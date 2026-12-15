@@ -110,6 +110,27 @@ export function internshipLd(meta: PageMeta): Record<string, unknown>[] {
   ];
 }
 
+/** Guides only: schema.org Article, authored and published by the business. Empty for every other page. */
+export function articleLd(meta: PageMeta): Record<string, unknown>[] {
+  if (!meta.article) return [];
+  const org = { '@type': 'Organization', name: business.name, url: `${site.origin}/` };
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: meta.article.headline,
+      description: meta.description,
+      image: absoluteUrl(site.ogImage),
+      datePublished: meta.article.published,
+      dateModified: meta.article.modified,
+      inLanguage: 'en-IN',
+      author: org,
+      publisher: { ...org, logo: { '@type': 'ImageObject', url: absoluteUrl(site.logo512) } },
+      mainEntityOfPage: absoluteUrl(meta.path),
+    },
+  ];
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** JSON safe to place inside <script>: no "</script>" or "<!--" can be formed. */
 const scriptJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -123,7 +144,9 @@ export function headHtml(meta: PageMeta): string {
     `<meta name="description" content="${esc(h.description)}">`,
     h.robots ? `<meta name="robots" content="${h.robots}">` : '',
     h.canonical ? `<link rel="canonical" href="${esc(h.canonical)}">` : '',
-    `<meta property="og:type" content="website">`,
+    `<meta property="og:type" content="${meta.article ? 'article' : 'website'}">`,
+    meta.article ? `<meta property="article:published_time" content="${meta.article.published}">` : '',
+    meta.article ? `<meta property="article:modified_time" content="${meta.article.modified}">` : '',
     `<meta property="og:site_name" content="${esc(business.name)}">`,
     `<meta property="og:locale" content="en_IN">`,
     `<meta property="og:title" content="${esc(h.title)}">`,
@@ -140,6 +163,7 @@ export function headHtml(meta: PageMeta): string {
     `<script type="application/ld+json">${scriptJson(jsonLd())}</script>`,
     crumbs ? `<script type="application/ld+json">${scriptJson(crumbs)}</script>` : '',
     ...internshipLd(meta).map((o) => `<script type="application/ld+json">${scriptJson(o)}</script>`),
+    ...articleLd(meta).map((o) => `<script type="application/ld+json">${scriptJson(o)}</script>`),
   ]
     .filter(Boolean)
     .join('\n');

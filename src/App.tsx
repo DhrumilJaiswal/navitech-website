@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { InternshipsPage } from './pages/InternshipsPage';
+import { GuideInternshipModesPage } from './pages/GuideInternshipModesPage';
 import { DisclaimerPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RecruitmentPage } from './pages/RecruitmentPage';
@@ -28,6 +29,7 @@ export function App() {
         <Route path="privacy-policy" element={<PrivacyPage />} />
         <Route path="terms" element={<TermsPage />} />
         <Route path="disclaimer" element={<DisclaimerPage />} />
+        <Route path="guides/online-vs-offline-internship" element={<GuideInternshipModesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
