@@ -239,6 +239,10 @@ export function GuideInternshipModesPage() {
               <strong>College acceptance:</strong> confirm independently that your college will accept the internship and its documents.
             </li>
           </ul>
+          <p>
+            For a fuller set of checks, use our{' '}
+            <Link to={pages.guideGenuineInternship.path}>checklist for spotting a genuine internship and avoiding scams</Link>.
+          </p>
 
           <h2 id="navitech">Where the NAVITECH programme fits</h2>
           <p>

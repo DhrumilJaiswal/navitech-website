@@ -191,6 +191,10 @@ export function GuideFinalSemesterPage() {
               be checked.
             </li>
           </ul>
+          <p>
+            Our checklist guide explains{' '}
+            <Link to={pages.guideGenuineInternship.path}>how to verify an organisation and recognise common internship scams</Link>.
+          </p>
 
           <h2 id="questions">Questions to ask an organisation before you enrol</h2>
           <p>Ask these before you commit. A genuine organisation will be comfortable answering them clearly.</p>

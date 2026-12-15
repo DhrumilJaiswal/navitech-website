@@ -132,6 +132,9 @@ for (const p of pages) {
     }
     if (p === '/guides/final-semester-internship/' && !/href="\/guides\/online-vs-offline-internship\/(#[^"]*)?"/.test(html)) fail(`${p}: missing the link to the online vs offline vs hybrid guide`);
   }
+  // Pages that must link to the genuine-internship checklist (Guide 3).
+  if (['/internships/', '/guides/online-vs-offline-internship/', '/guides/final-semester-internship/'].includes(p) && !html.includes('href="/guides/genuine-internship-checklist/"'))
+    fail(`${p}: missing the link to the genuine-internship checklist`);
   // Only JSON-LD may be inline; executable scripts must be external files (CSP script-src 'self').
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)) if (!m[1].includes('application/ld+json')) fail(`${p}: inline script found`);
   if (/\sstyle="/.test(html)) fail(`${p}: inline style attribute (blocked by the CSP)`);

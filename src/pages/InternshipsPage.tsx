@@ -201,6 +201,10 @@ export function InternshipsPage() {
             <p className="eyebrow">Our commitments</p>
             <h2 id="commit-title">Integrity is part of the programme</h2>
             <p className="lead-muted">Documents should reflect what a student genuinely did. These rules apply to every participant, without exception.</p>
+            <p className="lead-muted">
+              Whichever programme you choose, our guide on{' '}
+              <Link to={pages.guideGenuineInternship.path}>how to identify a genuine internship</Link> can help you check it first.
+            </p>
           </div>
           <ApproachList items={commitments} />
         </div>
