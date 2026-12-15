@@ -157,6 +157,11 @@ const cname = path.join(dist, 'CNAME');
 if (base === '/') {
   if (!fs.existsSync(cname) || fs.readFileSync(cname, 'utf8').trim() !== 'navitechteachnologies.in') fail('CNAME missing or wrong');
 } else if (fs.existsSync(cname)) fail('CNAME must not exist in a project-site build');
+// IndexNow key file: exactly one <32 hex>.txt at the site root whose content is its own name.
+const keyFiles = fs.readdirSync(dist).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+if (keyFiles.length !== 1) fail(`expected one IndexNow key file at the site root, found ${keyFiles.length}`);
+for (const f of keyFiles) if (fs.readFileSync(path.join(dist, f), 'utf8').trim() !== f.slice(0, -4)) fail(`${f}: content does not match its key`);
+if (sitemap.includes('.txt<')) fail('sitemap.xml must not list the IndexNow key file');
 for (const f of ['assets/brand/favicon-32.png', 'assets/brand/favicon-48.png', 'assets/brand/apple-touch-icon.png', 'assets/brand/icon-512.png', 'site.webmanifest', 'assets/images/og-navitech.jpg'])
   if (!fs.existsSync(path.join(dist, f))) fail(`${f} missing`);
 
